@@ -1,0 +1,35 @@
+{
+  "name": "delphi-evidence-agent",
+  "version": "1.0.0",
+  "description": "Autonomous Evidence Mining agent for Gensyn Delphi Agent Competition using @gensyn-ai/gensyn-delphi-sdk",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "dry-run": "tsx src/index.ts --dry-run",
+    "check-key": "tsx src/index.ts --check-key",
+    "start": "tsx src/index.ts"
+  },
+  "keywords": [
+    "gensyn",
+    "delphi",
+    "evidence-mining",
+    "prediction-markets",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "dependencies": {
+    "@gensyn-ai/gensyn-delphi-sdk": "^2.6.1",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
