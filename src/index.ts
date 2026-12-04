@@ -28,6 +28,7 @@ export interface CycleResult {
 export async function runCycle(
   config: AgentConfig,
   fetchFn: typeof fetch = fetch,
+  nowMs = Date.now(),
 ): Promise<CycleResult> {
   const dedupePath = path.join(config.dataDir, "submitted-evidence.json");
   const dedupeStore = new DedupeStore(dedupePath);
@@ -41,6 +42,7 @@ export async function runCycle(
   const openMarkets = filterOpenEvidenceMarkets(allMarkets, {
     minYesOdds: config.minYesOdds,
     maxYesOdds: config.maxYesOdds,
+    nowMs,
   });
 
   console.log(
@@ -82,6 +84,7 @@ export async function runCycle(
   const candidates = buildEvidenceCandidates(openMarkets, feedSummary.items, {
     minScore: config.minScore,
     maxPerMarket: 2,
+    nowMs,
     dedupeStore,
   });
 

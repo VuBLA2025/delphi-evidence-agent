@@ -37,7 +37,7 @@ const STOPWORDS = new Set([
   "leader", "league", "least", "led", "level", "list", "local", "lower", "majority",
   "map", "market", "matches", "member", "men", "million", "minimum", "ministry",
   "model", "monthly", "motion", "national", "net", "next", "night", "north", "northern",
-  "number", "official", "open", "order", "outcome", "pass", "passed", "passing",
+  "number", "official", "open", "operator", "order", "outcome", "pass", "passed", "passing",
   "percent", "percentage", "phase", "plenary", "point", "points", "popular",
   "preliminary", "press", "price", "prices", "private", "prize", "production",
   "property", "provisional", "publish", "published", "quarter", "rank", "rate",
@@ -158,6 +158,42 @@ export function buildEvidenceNote(
   return rawNote.slice(0, 7900);
 }
 
+const NOISE_PHRASE_REGEX =
+  /\b(streets?\s+(?:are|will\s+be)\s+closing|road\s+closures?|street\s+closures?|traffic\s+advisory|detours?|parking\s+restrictions?|expected\s+to\s+generate|economic\s+impact|tourism\s+(?:boost|revenue|dollars))\b/i;
+
+const PREDICTIVE_SIGNAL_REGEX =
+  /\b(forecast|temperature|weather|rain(?:fall)?|precip(?:itation)?|wind|gusts?|humidity|withdr[ae]w(?:al|n)?|injur(?:y|ed)|start\s+list|entry\s+list|personal\s+best|standings?|qualif(?:ying|ication)|practice|pole\s+position|metar|gauge|water\s+level|demand\s+forecast|mw|megawatts?|adopt(?:ed|s)?|motion|votes?\s+in\s+favou?r|judgment|ruling|verdict|complaint|gdp|cpi|inflation|preliminary|estimate|release|released|published|preview|v\d+\.\d+|tag(?:ged)?)\b/i;
+
+function evaluateItemSignalQuality(
+  item: FeedItem,
+  domainMatch: number,
+): { reject: boolean; penalty: number } {
+  let isGoogleNewsWrapper = false;
+  try {
+    const parsed = new URL(item.canonicalUrl);
+    const host = parsed.hostname.toLowerCase();
+    isGoogleNewsWrapper =
+      host === "news.google.com" &&
+      parsed.pathname.toLowerCase().includes("/rss/articles");
+  } catch {
+    // ignore malformed url
+  }
+
+  const combinedText = `${item.title} ${item.summary}`;
+  const hasNoisePhrase = NOISE_PHRASE_REGEX.test(combinedText);
+  const hasPredictiveSignal = PREDICTIVE_SIGNAL_REGEX.test(combinedText);
+
+  if (hasNoisePhrase && domainMatch === 0 && !hasPredictiveSignal) {
+    return { reject: true, penalty: 0 };
+  }
+  if (isGoogleNewsWrapper && domainMatch === 0 && !hasPredictiveSignal) {
+    return { reject: true, penalty: 0 };
+  }
+
+  const penalty = (isGoogleNewsWrapper ? 18 : 0) + (hasNoisePhrase ? 15 : 0);
+  return { reject: false, penalty };
+}
+
 export function scoreItemAgainstMarket(
   market: CompetitionMarket,
   item: FeedItem,
@@ -200,11 +236,14 @@ export function scoreItemAgainstMarket(
     // ignore
   }
 
-  // Strict precision gate: require an anchor entity in title OR >=2 anchor hits OR official source domain + term match
+  const signalQuality = evaluateItemSignalQuality(item, domainMatch);
+
+  // Strict precision gate: require an anchor entity in title OR >=2 anchor hits OR official source domain + (>=2 terms or anchor in title)
   const passesGate =
-    (anchorHitsInTitle >= 1 && matchedTerms.length >= 2) ||
-    anchorHitsTotal >= 2 ||
-    (domainMatch > 0 && matchedTerms.length >= 1);
+    !signalQuality.reject &&
+    ((anchorHitsInTitle >= 1 && matchedTerms.length >= 2) ||
+      anchorHitsTotal >= 2 ||
+      (domainMatch > 0 && (matchedTerms.length >= 2 || anchorHitsInTitle >= 1)));
 
   if (!passesGate) {
     return {
@@ -236,7 +275,18 @@ export function scoreItemAgainstMarket(
   const cappedOverlap = Math.min(55, Number(entityOverlap.toFixed(2)));
   const total = Math.max(
     0,
-    Math.min(100, Number((cappedOverlap + domainMatch + recencyBonus + marketValueBonus).toFixed(2))),
+    Math.min(
+      100,
+      Number(
+        (
+          cappedOverlap +
+          domainMatch +
+          recencyBonus +
+          marketValueBonus -
+          signalQuality.penalty
+        ).toFixed(2),
+      ),
+    ),
   );
 
   return {

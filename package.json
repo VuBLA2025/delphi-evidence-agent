@@ -10,7 +10,9 @@
     "test": "node --import tsx --test test/*.test.ts",
     "dry-run": "tsx src/index.ts --dry-run",
     "check-key": "tsx src/index.ts --check-key",
-    "start": "tsx src/index.ts"
+    "start": "tsx src/index.ts",
+    "submit-curated": "tsx src/submit-curated.ts",
+    "submit-feedback": "tsx src/submit-feedback.ts"
   },
   "keywords": [
     "gensyn",

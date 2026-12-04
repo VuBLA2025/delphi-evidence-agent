@@ -1,0 +1,134 @@
+[
+  {
+    "id": "uuee-moscow-metar-dec8-1200z",
+    "marketAddress": "0xc291b7106cc3f514bd4a5c9862a419a308b7d6c8",
+    "marketQuestion": "Will the 12:00 UTC METAR for Moscow Sheremetyevo (UUEE) on Dec 8, 2026 report -1°C or lower?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Primary AviationWeather METAR and multi-model NWP verification as of 2026-12-04T13:06Z:\n1. Current observed UUEE baseline (2026-12-04T13:00Z): rawOb \"METAR UUEE 041300Z 08005MPS 3300 BR OVC004 M05/M06 Q1020 R06R/450536 R06C/450536 NOSIG\" (-5C / dewpoint -6C, overcast 400ft).\n2. Multi-model NWP consensus for target window 2026-12-08T12:00Z at Sheremetyevo (55.9726N, 37.4146E) shows strong warm advection pushing temperatures directly onto the M01 (-1C) vs 00 (0C) ICAO METAR integer rounding threshold (-0.5C cutoff):\n   - ECMWF IFS 0.25 deg: 12:00Z temp -0.3C (10Z -0.5C, 11Z -0.4C, 12Z -0.3C, 13Z -0.3C), cloud cover 100%, wind 18.4 km/h — rounds to 00 (0C, No).\n   - GFS Seamless: 12:00Z temp -0.4C (10Z +0.1C, 11Z 0.0C, 12Z -0.4C, 13Z -0.5C), cloud cover 100%, wind 25.2 km/h — borders 00 vs M01.\n   - ICON Seamless: 12:00Z temp -0.5C (10Z -0.3C, 11Z -0.4C, 12Z -0.5C, 13Z -0.7C), cloud cover 100%, wind 12.6 km/h — sits directly on the -0.5C rounding threshold.\n3. Analytical significance: While Delphi YES odds imply 63.8%, 100% overcast sky and mixed boundary-layer winds across all three global NWP models place UUEE 2m air temperature between -0.3C and -0.5C at 1200Z (with ECMWF and GFS strictly warmer than -0.5C), indicating substantial tail risk toward a 00 (0C) routine METAR print.",
+    "links": [
+      "https://aviationweather.gov/api/data/metar?ids=UUEE&format=json",
+      "https://api.open-meteo.com/v1/forecast?latitude=55.9726&longitude=37.4146&hourly=temperature_2m,cloudcover,windspeed_10m&models=ecmwf_ifs025,gfs_seamless,icon_seamless&timezone=UTC&start_date=2026-12-08&end_date=2026-12-08"
+    ]
+  },
+  {
+    "id": "verfgh-nrw-bthg-ruling-dec8",
+    "marketAddress": "0x62139d409223b58e6e4cc2db9520df041f7d756c",
+    "marketQuestion": "Will VerfGH NRW uphold the municipal complaint on the BTHG implementation law, at least in part, on Dec 8, 2026?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official Constitutional Court of North Rhine-Westphalia (VerfGH NRW) procedural docket facts verified 2026-12-04T13:26Z:\n1. Case & Parties (VerfGH 42/19): Municipal constitutional complaint filed jointly by LWL (Landschaftsverband Westfalen-Lippe), LVR (Landschaftsverband Rheinland), cities of Dortmund and Essen, Ennepe-Ruhr-Kreis, and Rhein-Sieg-Kreis challenging the NRW state implementation law for the federal Bundesteilhabegesetz (BTHG) and the resulting SGB IX state implementation act.\n2. Timeline confirmed: Oral argument was held on 2026-11-10 at 10:30 CET at Oberverwaltungsgericht NRW (Munster); VerfGH NRW press release dated 2026-11-13 officially scheduled judgment delivery (Verkundungstermin) for Tuesday, 2026-12-08 at 10:30 CET (09:30 UTC), inside the settlement window.\n3. Core legal hurdles reported in the Court's 2026-10-08 summary: Petitioners argue Art. 78 Abs. 1 & 3 LV (municipal self-government and Konnexitatsprinzip) require state financial compensation for newly transferred/expanded disability-assistance duties. However, the NRW state government's primary threshold defense contests petitioners' admissibility (Beschwerdebefugnis — lack of standing to bring a municipal constitutional complaint), alongside arguing substantive compliance with Art. 78 Abs. 3 LV. Any inadmissibility ruling on standing resolves the market No, aligning with the Court's historical strict standing filter on regional associations and the cautious 34.5% YES pricing.",
+    "links": [
+      "https://www.verfgh.nrw.de/aktuelles/pressemitteilungen/2026/13_261113/index.php",
+      "https://www.verfgh.nrw.de/aktuelles/pressemitteilungen/2026/10_261008/index.php"
+    ]
+  },
+  {
+    "id": "uk-ons-oct-2026-monthly-gdp",
+    "marketAddress": "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1",
+    "marketQuestion": "Will UK ONS report monthly GDP growth ≥0.1% for Oct 2026 (first estimate, MoM) in its Dec 11 release?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official UK Office for National Statistics (ONS) schedule and preceding baseline verified 2026-12-04T13:26Z:\n1. Release status: ONS upcoming release page confirms \"GDP monthly estimate, UK: October 2026\" is unpublished and officially scheduled for 2026-12-11 at 07:00 GMT (07:00 UTC), safely inside the Dec 11 14:00 UTC settlement window.\n2. Preceding Q3/September 2026 official MoM path (published 2026-11-12): Real monthly GDP grew +0.4% in July 2026 (unrevised), 0.0% in August 2026 (revised down from +0.1% in prior release), and +0.2% in September 2026. September growth was broad-based: services +0.2%, production +0.3%, construction +0.8%.\n3. Three-month context & revision risk: Three-month on three-month real GDP rose +0.7% in the three months to September 2026 (9th consecutive 3M gain; services +0.9%, production +0.1%, construction -0.7%), accelerating slightly from +0.6% in 3M to August (revised down from +0.7%). Crucially, ONS explicitly revised August's +0.1% initial print down to 0.0% and noted construction contracted -0.7% on a 3M basis, showing how narrow monthly swings sit directly around the >=0.1% threshold.",
+    "links": [
+      "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/september2026",
+      "https://www.ons.gov.uk/releases/gdpmonthlyestimateukoctober2026"
+    ]
+  },
+  {
+    "id": "toronto-city-council-mat-85pct",
+    "marketAddress": "0x1c2edbe360c3ff90bd68f35db4f887f724502175",
+    "marketQuestion": "Will Toronto City Council vote to raise the Municipal Accommodation Tax from 6% to 8.5% with at least 21 votes in favor by Dec 10, 2026 11:59 PM ET?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official City of Toronto Council Agenda Item 2027.EX1.3 record verified 2026-12-04T13:26Z:\n1. Committee advance & scheduled Council window: Executive Committee considered Item 2027.EX1.3 (\"Advancing Implementation of the Long-Term Financial Plan - Revenue Opportunities\", CFO Report dated 2026-11-17) on 2026-12-01, adopted it with amendments (Status: Amended), and scheduled it for Toronto City Council consideration on December 9 and 10, 2026 — directly inside the market's Dec 4 12:15Z to Dec 11 04:59Z window.\n2. Exact Municipal Accommodation Tax (MAT) text kept intact: Executive Committee carried Councillor Alejandra Bravo's Motion 1b approving Recommendations 1 and 2 unamended on MAT: \"City Council approve an increase to the Municipal Accommodation Tax rate from 6 percent to 8.5 percent effective March 1, 2027\" and directing the City Solicitor to amend Municipal Code Chapter 758, with CFO background framing it as reinstating the temporary 8.5% rate to replace one-time bridging budget measures.\n3. Supermajority hurdle explanation: While Recommendation 1 explicitly carries the exact 6% -> 8.5% target and was separated cleanly in Motion 1b from the deferred 911 levy report (Motion 1a due Dec 9), resolving Yes requires >=21 affirmative recorded Council votes (out of 26 Council members including the Mayor, over an 80% supermajority) specifically on the adopting vote rather than procedural amendments.",
+    "links": [
+      "https://secure.toronto.ca/council/agenda-item.do?item=2027.EX1.3",
+      "https://www.toronto.ca/legdocs/mmis/2027/ex/bgrd/backgroundfile-291119.pdf"
+    ]
+  },
+  {
+    "id": "f1-2026-constructors-mclaren-redbull",
+    "marketAddress": "0x0f5cc46a1388ebee90fad0108e85ae40f23fd4de",
+    "marketQuestion": "Will McLaren finish ahead of Red Bull in the final 2026 F1 constructors' standings on formula1.com after the Dec 6 Abu Dhabi GP?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official Formula 1 2026 standings, race winners, and Abu Dhabi GP FP1 data verified 2026-12-04T13:28Z:\n1. Standings deadlock entering season finale: Official formula1.com 2026 Teams' Standings show Pos 3 Red Bull Racing at 456 pts and Pos 4 McLaren at 456 pts (Mercedes 709 pts and Ferrari 531 pts already clinched P1/P2).\n2. Official FIA tiebreaker advantage & driver scoring split: Across the 2026 Grand Prix winners table on formula1.com, Red Bull holds 4 wins (Max Verstappen: Bahrain, Singapore, Mexico, Las Vegas) vs McLaren's 3 wins (Lando Norris: Hungary, Netherlands, Brazil; Oscar Piastri: 0 wins). Because formula1.com currently lists Red Bull Racing in Pos 3 ahead of Pos 4 McLaren on countback, an exact points tie after Abu Dhabi settles in Red Bull's favor unless McLaren wins Abu Dhabi to equalize wins and wins countback on P2s.\n3. Driver depth & Friday FP1 pace (2026-12-04T10:44Z official report): In 2026 Drivers' Standings, Red Bull relies heavily on Verstappen (316 pts) + Isack Hadjar (126 pts), while McLaren pairs Norris (274 pts) + Piastri (182 pts). In Abu Dhabi FP1 on Dec 4, Verstappen set P1 (1:26.381 on medium tyres, reporting high-speed turning issues) and rookie reserve Ayumu Iwasa placed Hadjar's Red Bull P5 (+0.342s), vs McLaren's Piastri P4 (+0.326s) and Norris P8 (+0.676s after his 1:26.494 soft-tyre lap was deleted for Turn 16 track limits and running off at Turn 1).",
+    "links": [
+      "https://www.formula1.com/en/results/2026/team",
+      "https://www.formula1.com/en/latest/article/fp1-verstappen-fastest-in-opening-practice-from-leclerc-and-hamilton-in-abu-dhabi.4LlhjZAZ1bIfIuQZeVTobl"
+    ]
+  },
+  {
+    "id": "cim-2026-women-sub22500",
+    "marketAddress": "0x9d69a2ee5eb93880ec8b096aacb9c80de53bcbd4",
+    "marketQuestion": "Will the first woman to finish the 2026 California International Marathon (Dec 6) run under 2:25:00 per official results?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official CIM Championship framework and race-morning weather forecast verified 2026-12-04T13:29Z:\n1. Championship depth & financial incentives (runcim.org): The 2026 California International Marathon (Dec 6) hosts the 2026 USATF Women's Marathon Championships with a $116,500 Championship-only prize purse ($20,000 for 1st, paying 10 deep), a 2:42:00 Championship entry standard (2:49:00 seeded start), and a $500 2028 U.S. Olympic Trials Qualifying bonus (sub-2:37:00).\n2. Verified course profile: Point-to-point USATF-certified course from Folsom to Sacramento with a net drop exceeding 1 m/km, rolling hills through Mile 21 followed by a flat and fast final 5 miles.\n3. Race-window weather (Open-Meteo Sacramento 38.5816N, 121.4944W for 2026-12-06 15:00-18:00 UTC = 07:00-10:00 PST): ECMWF IFS 0.25 deg forecasts 4.4C (15Z), 5.3C (16Z), 6.8C (17Z), 8.2C (18Z), calm wind 2.9-4.4 km/h, 0.0 mm precipitation; GFS Seamless forecasts 7.9C (15Z) to 9.9C (18Z), wind 0.5-2.3 km/h, 0.0 mm precipitation. Cool, dry, near-windless conditions impose zero weather drag on a sub-2:25:00 championship effort.",
+    "links": [
+      "https://runcim.org/registration/elite-athlete-info/",
+      "https://api.open-meteo.com/v1/forecast?latitude=38.5816&longitude=-121.4944&hourly=temperature_2m,wind_speed_10m,precipitation&models=ecmwf_ifs025,gfs_seamless&timezone=UTC&start_date=2026-12-06&end_date=2026-12-06"
+    ]
+  },
+  {
+    "id": "caiso-demand-dec8-1700pt",
+    "marketAddress": "0x2053813c98a84e02e5cbe6e1875ff4f57b6e8b81",
+    "marketQuestion": "Will CAISO current demand at 17:00 Pacific (01:00 UTC Dec 9) on Dec 8, 2026 be 27,000 MW or higher?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official CAISO Today's Outlook 5-minute CSV telemetry and hub weather forecast verified 2026-12-04T13:29Z:\n1. Verified early-December weekday 17:00 PST telemetry from CAISO History/Current CSVs:\n   - Tuesday 2026-12-01 (one week prior to target Tuesday Dec 8): 16:55 = 27,138 MW, 17:00 = 27,275 MW (Day-Ahead 27,169 MW, Hour-Ahead 27,334 MW), 17:05 = 27,313 MW (evening peak 27,700 MW at 17:40).\n   - Wednesday 2026-12-02: 16:55 = 26,862 MW, 17:00 = 26,990 MW (missed 27,000 MW by 10 MW), crossing 27,157 MW at 17:05.\n   - Thursday 2026-12-03: 16:55 = 27,637 MW, 17:00 = 27,769 MW (Hour-Ahead 27,707 MW; evening peak 28,106 MW at 17:55).\n   - Friday 2026-12-04 forecast: 17:00 sits right at the hourly DA jump from 25,663 MW (17:00) to 27,453 MW (17:05), while Hour-Ahead is 26,461 MW (17:00) -> 26,745 MW (17:05).\n2. Target Tuesday Dec 8 17:00 PT (2026-12-09T01:00Z) Open-Meteo hub conditions: Los Angeles 14.3C (ECMWF) / 18.8C (GFS), San Jose 13.2C / 13.4C (82% ECMWF cloud cover), Sacramento 9.8C / 11.6C (36% ECMWF / 79% GFS cloud cover). Early-Dec weekday sunset ramps sit directly on the 26,990-27,769 MW boundary at the exact 17:00 PT interval.",
+    "links": [
+      "https://www.caiso.com/outlook/History/20261201/demand.csv",
+      "https://www.caiso.com/outlook/current/demand.csv"
+    ]
+  },
+  {
+    "id": "cim-2026-men-sub20930",
+    "marketAddress": "0xf7a00109e33ade19b48217c3a8803df4bc070299",
+    "marketQuestion": "Will the first male finisher of the 2026 California International Marathon (Dec 6) run under 2:09:30, per official results (myrace.ai or runcim.org)? A cancelled or unfinished race counts as No.",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official CIM/USATF Championship race conditions and course metrics verified 2026-12-04T13:29Z:\n1. Competitive incentives (runcim.org): Hosting the 2026 USATF Men's Marathon Championships with $20,000 1st-place prize ($116,500 overall Championship purse, top 10 paid) plus a 2:20:00 Championship standard (2:27:00 seeded start) and $500 2028 Olympic Trials bonus (<2:16:00). Note that while domestic U.S. Championship depth is high, 2:09:30 requires elite international-grade pace unless pack tactics stay aggressive.\n2. Fast point-to-point downhill geometry: Certified course drops >1 m/km net from Folsom into Sacramento, with rolling hills over miles 1-21 and a flat final 5 miles.\n3. Dec 6 morning meteorological check (2026-12-06 15:00-18:00 UTC = 07:00-10:00 PST, Sacramento): ECMWF 4.4C -> 8.2C, wind 2.9 -> 4.4 km/h, 0.0 mm precip; GFS 7.9C -> 9.9C, wind 0.5 -> 2.3 km/h, 0.0 mm precip. Cancellation risk is negligible and physiological running conditions are near-optimal.",
+    "links": [
+      "https://runcim.org/registration/elite-athlete-info/",
+      "https://api.open-meteo.com/v1/forecast?latitude=38.5816&longitude=-121.4944&hourly=temperature_2m,wind_speed_10m,precipitation&models=ecmwf_ifs025,gfs_seamless&timezone=UTC&start_date=2026-12-06&end_date=2026-12-06"
+    ]
+  },
+  {
+    "id": "valencia-2026-women-sub21200",
+    "marketAddress": "0xf765c6f9db1e55dc3f3833783384e314c0a1ff90",
+    "marketQuestion": "Will the women's winner of the 2026 Valencia Marathon finish in under 2:12:00, per official results?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official Valencia Marathon women's elite entry list and race-window weather verified 2026-12-04T13:29Z:\n1. Confirmed start list & world-record bonus (valenciaciudaddelrunning.com): Organizers offer a EUR 1 million Trinidad Alfonso Foundation bonus to break the 2:09:56 women's world record. However, only one entered runner has a marathon PB under 2:12:00 — Fotyen Tesfay (ETH, 2:10:51) — ahead of defending champion Joyciline Jepkosgei (KEN, 2:14:00), Sutume Kebede (ETH, 2:15:55), Magdalena Shauri (TAN, 2:18:03), Lilian Kasait (KEN, 2:19:35), Aberu Ayana (ETH, 2:20:20), plus debutante Agnes Ngetich (KEN, 1:03:04 half marathon & 10K WR holder).\n2. Adverse Dec 6 race-morning rain & wind forecast (Open-Meteo Valencia 39.4699N, 0.3763W, 07:00-10:00 UTC for 08:15 CET start):\n   - ECMWF IFS 0.25 deg: temp 8.9-9.5C, RH 91-92%, wind rising 4.5 -> 10.2 km/h (gusts 11.9 -> 18.4 km/h), and persistent rainfall of 1.83 mm/h (07Z-09Z) rising to 3.20 mm/h (10Z).\n   - ICON Seamless: temp 10.5-10.9C, wind 6.6-10.8 km/h (gusts reaching 23.4 km/h by 10Z), rainfall 0.4 -> 1.5 -> 2.6 -> 2.5 mm/h.\n3. Both global models predicting sustained rain and 18-23 km/h gusts create friction/traction drag against a <2:12:00 winning gun time centered heavily on Tesfay and debutante Ngetich.",
+    "links": [
+      "https://www.valenciaciudaddelrunning.com/en/most-ambitious-valencia-marathon-history/",
+      "https://api.open-meteo.com/v1/forecast?latitude=39.4699&longitude=-0.3763&hourly=temperature_2m,relative_humidity_2m,wind_gusts_10m,precipitation&models=ecmwf_ifs025,icon_seamless&timezone=UTC&start_date=2026-12-06&end_date=2026-12-06"
+    ]
+  },
+  {
+    "id": "f1-2026-drivers-norris-russell",
+    "marketAddress": "0xf4a6ea6e9a424efaaaf97fa7d8cd332ae7306994",
+    "marketQuestion": "Will Lando Norris finish ahead of George Russell in the 2026 F1 drivers' standings on formula1.com after the Dec 6 Abu Dhabi GP?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official Formula 1 2026 Drivers' Standings and Abu Dhabi team reports verified 2026-12-04T13:28Z:\n1. Points gap & tiebreak math entering Abu Dhabi: Official formula1.com standings show Pos 3 George Russell (Mercedes) on 282 pts vs Pos 5 Lando Norris (McLaren) on 274 pts (with Lewis Hamilton 4th on 275 pts). Both drivers are tied at 3 Grand Prix wins in 2026 (Russell: Australia, Austria, Azerbaijan; Norris: Hungary, Netherlands, Brazil). Norris trails by 8 points and must outscore Russell by >=9 pts (or win the race / match points and take tiebreaker) in the final round.\n2. Asymmetric Mercedes vs McLaren weekend setup context: In formula1.com Dec 3-4 coverage, Russell highlighted four straight front-row starts (Qatar pole -> P2 despite floor debris) but confirmed Mercedes is running split experimental 2027-development \"hybrid\" parts between Antonelli and Russell in Abu Dhabi (\"We don't know how it's going to perform\") and gave his car to reserve Fred Vesti (P7) for FP1. Meanwhile Norris expects a tight top-4-team battle and noted McLaren was competitive in Qatar (P3 Piastri, P5 Norris), though Norris had his FP1 soft-tyre time deleted (P8) for Turn 16 track limits.",
+    "links": [
+      "https://www.formula1.com/en/results/2026/drivers",
+      "https://www.formula1.com/en/latest/article/russell-cant-wait-for-this-year-to-be-over-as-he-explains-mercedes-testing-plan-for-abu-dhabi.66aXUfLiaj4K8XzjA9uZlj"
+    ]
+  },
+  {
+    "id": "valencia-2026-men-sub20300",
+    "marketAddress": "0x20dee82eb91956386496658e86ce5696edd09b25",
+    "marketQuestion": "Will the men's winner of the Valencia Marathon on Dec 6, 2026 finish in under 2:03:00?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official Valencia Marathon withdrawals, start list PBs, and Dec 6 weather verified 2026-12-04T13:29Z:\n1. Key headliner withdrawals (valenciaciudaddelrunning.com official notices 2026-11-13 & 2026-11-17): Half-marathon WR holder Yomif Kejelcha (2nd fastest marathoner) and 2025 defending Valencia champion John Korir (2:02:24) both officially withdrew due to injuries.\n2. Thin remaining sub-2:03 depth: Of the remaining men's elite entry list published officially by Valencia, only two entrants hold sub-2:03 PBs — veteran Kenenisa Bekele (ETH, 2:01:41) and Birhanu Legese (ETH, 2:02:48) — followed by Alexander Mutiso (KEN, 2:03:11), Vincent Ngetich (KEN, 2:03:13), and Geoffry Toirotich (KEN, 2:03:30).\n3. Race-morning weather friction (Open-Meteo Valencia 07:00-10:00 UTC Dec 6): Both ECMWF IFS (1.83-3.20 mm/h rain, 8.9-9.5C, RH 91-92%, gusts up to 18.4 km/h) and ICON Seamless (0.4-2.6 mm/h rain, gusts up to 23.4 km/h) project wet pavement and headwind gusts, compounding the loss of Kejelcha and Korir for a sub-2:03:00 finish.",
+    "links": [
+      "https://www.valenciaciudaddelrunning.com/en/yomif-kejelcha-will-not-be-able-compete-in-2026-valencia-marathon/",
+      "https://www.valenciaciudaddelrunning.com/en/most-ambitious-valencia-marathon-history/"
+    ]
+  },
+  {
+    "id": "rhine-kaub-below-85cm-dec7",
+    "marketAddress": "0xf00de802c030fdf469483b5ace3ecc553ae4b0dd",
+    "marketQuestion": "Will the Rhine gauge at Kaub read below 85 cm at 12:00 UTC on Dec 7, 2026?",
+    "verifiedAtUtc": "2026-12-04T13:35:00.000Z",
+    "note": "Official WSV PEGELONLINE Kaub gauge telemetry (Station 25700100, Rhine km 546.23) and Rhine basin precipitation verified 2026-12-04T13:28Z:\n1. Current reading: 102.0 cm at 2026-12-04T14:15+01:00 (13:15 UTC; flow Q = 898.0 m3/s at 13:00 UTC).\n2. Observed 10-day noon UTC (13:00+01:00) recession curve demonstrates steady deceleration as river approaches baseflow:\n   - Nov 25: 240 cm | Nov 26: 225 cm (-15) | Nov 27: 196 cm (-29) | Nov 28: 177 cm (-19) | Nov 29: 156 cm (-21) | Nov 30: 142 cm (-14) | Dec 1: 123 cm (-19) | Dec 2: 113 cm (-10) | Dec 3: 107 cm (-6) | Dec 4: 103 cm (-4 cm/24h).\n3. Basin forecast & threshold arithmetic: Open-Meteo Koblenz (50.3569N, 7.5890E) projects 0.00 mm rainfall through 2026-12-07T12:00Z in both ECMWF IFS (0.09 mm total only after 15Z Dec 7) and ICON (0.00 mm after Dec 4). However, dropping from 102 cm to strictly <85 cm over ~70.75 hours requires >17 cm fall (~5.8 cm/day average), faster than the trailing 48h rate (-5.0 cm/day) and trailing 24h rate (-4.0 cm/day), placing 2026-12-07T12:00Z right on an 85-88 cm knife-edge.",
+    "links": [
+      "https://pegelonline.wsv.de/webservices/rest-api/v2/stations/1d26e504-7f9e-480a-b52c-5932be6549ab/W/measurements.json",
+      "https://api.open-meteo.com/v1/forecast?latitude=50.3569&longitude=7.5890&hourly=precipitation,temperature_2m&models=ecmwf_ifs025,icon_seamless&timezone=UTC&start_date=2026-12-04&end_date=2026-12-07"
+    ]
+  }
+]

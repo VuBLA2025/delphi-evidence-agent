@@ -12,8 +12,10 @@ import { DelphiEvidenceService } from "../src/delphi.js";
 import { parseFeedXml } from "../src/feeds.js";
 import { runCycle } from "../src/index.js";
 import { filterOpenEvidenceMarkets } from "../src/markets.js";
-import { buildEvidenceCandidates } from "../src/scorer.js";
-import type { AgentConfig, CompetitionMarket, FeedSource } from "../src/types.js";
+import { buildEvidenceCandidates, extractMarketFeatures, scoreItemAgainstMarket } from "../src/scorer.js";
+import { loadCuratedEntries, validateCuratedEntry } from "../src/submit-curated.js";
+import { parseFeedbackPayloads } from "../src/submit-feedback.js";
+import type { AgentConfig, CompetitionMarket, FeedItem, FeedSource } from "../src/types.js";
 
 const SAMPLE_MARKETS: CompetitionMarket[] = [
   {
@@ -370,7 +372,8 @@ test("runCycle dry-run pipeline succeeds with $0 and no credentials", async () =
       loop: false,
     };
 
-    const res = await runCycle(config, mockFetch);
+    const nowMs = Date.parse("2026-12-01T23:55:00.000Z");
+    const res = await runCycle(config, mockFetch, nowMs);
     assert.equal(res.totalMarkets, 3);
     assert.equal(res.openMarkets, 2);
     assert.ok(res.candidates.length >= 1);
@@ -378,4 +381,104 @@ test("runCycle dry-run pipeline succeeds with $0 and no credentials", async () =
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("scorer rejects off-topic street-closure / economic-impact noise and Google News wrappers without predictive signal", () => {
+  const cimMarket: CompetitionMarket = {
+    address: "0xf7a00109e33ade19b48217c3a8803df4bc070299",
+    question:
+      "Will the first male finisher of the 2026 California International Marathon (Dec 6) run under 2:09:30, per official results (myrace.ai or runcim.org)?",
+    delphiUrl: "https://delphi.fyi/market/cim-men",
+    category: "niche_communities",
+    status: "open",
+    odds: { yes: 0.57, no: 0.43 },
+    closesAt: "2026-12-06T22:45:00.000Z",
+    evidenceCutoffAt: "2026-12-05T15:00:00.000Z",
+    pots: { judgement: "20000000", settlement: "30000000" },
+    evidenceOpen: true,
+    potsRemaining: { judgement: "18640000", settlement: "30000000" },
+    listedAt: "2026-12-02T11:50:23.000Z",
+    resolutionCriteria: "Official CIM men winner finishing time.",
+    dataSources: ["https://www.runcim.org"],
+    settled: null,
+  };
+  const features = extractMarketFeatures(cimMarket);
+  const nowMs = Date.parse("2026-12-04T13:30:00.000Z");
+
+  const revenueNoise: FeedItem = {
+    id: "noise-1",
+    feedId: "gnews",
+    feedName: "Google News",
+    region: "dynamic",
+    title: "California International Marathon expected to generate $15 million for Sacramento region - KCRA",
+    summary: "Tourism dollars and hotel bookings surge ahead of Sunday race.",
+    link: "https://news.google.com/rss/articles/CBMiExampleRevenue",
+    canonicalUrl: "https://news.google.com/rss/articles/CBMiExampleRevenue",
+    publishedAt: "2026-12-04T06:56:00.000Z",
+    publishedMs: Date.parse("2026-12-04T06:56:00.000Z"),
+  };
+  const streetNoise: FeedItem = {
+    id: "noise-2",
+    feedId: "gnews",
+    feedName: "Google News",
+    region: "dynamic",
+    title: "Streets are closing Dec. 4-6 for the California International Marathon. Here's where",
+    summary: "Road closures and traffic advisory downtown.",
+    link: "https://news.google.com/rss/articles/CBMiExampleStreets",
+    canonicalUrl: "https://news.google.com/rss/articles/CBMiExampleStreets",
+    publishedAt: "2026-12-03T22:14:05.000Z",
+    publishedMs: Date.parse("2026-12-03T22:14:05.000Z"),
+  };
+  const validPrimary: FeedItem = {
+    id: "primary-1",
+    feedId: "runcim",
+    feedName: "CIM Official",
+    region: "global",
+    title: "California International Marathon USATF Championships start list and Sacramento forecast",
+    summary: "Dry weather forecast with 2.9 km/h calm wind on fast net-downhill course.",
+    link: "https://runcim.org/registration/elite-athlete-info/",
+    canonicalUrl: "https://runcim.org/registration/elite-athlete-info/",
+    publishedAt: "2026-12-04T12:00:00.000Z",
+    publishedMs: Date.parse("2026-12-04T12:00:00.000Z"),
+  };
+
+  assert.equal(scoreItemAgainstMarket(cimMarket, revenueNoise, features, nowMs).score, 0);
+  assert.equal(scoreItemAgainstMarket(cimMarket, streetNoise, features, nowMs).score, 0);
+  const validScore = scoreItemAgainstMarket(cimMarket, validPrimary, features, nowMs).score;
+  assert.ok(validScore >= 50, `Expected high score for direct predictive source, got ${validScore}`);
+});
+
+test("curated-evidence.json entries and FEEDBACK_REPORT_250USDC.md payloads validate cleanly", () => {
+  const repoRoot = process.cwd();
+  const curatedPath = path.join(repoRoot, "data/curated-evidence.json");
+  const entries = loadCuratedEntries(curatedPath);
+  assert.ok(entries.length >= 10, `Expected >=10 curated entries, got ${entries.length}`);
+
+  const uniqueMarkets = new Set<string>();
+  for (const entry of entries) {
+    const check = validateCuratedEntry(entry);
+    assert.equal(check.valid, true, check.errors.join("; "));
+    const totalItems = 1 + entry.links.length;
+    assert.ok(totalItems <= 3, `Total items > 3 on ${entry.id}`);
+    uniqueMarkets.add(entry.marketAddress.toLowerCase());
+  }
+  assert.ok(uniqueMarkets.size >= 10, `Expected >=10 distinct markets, got ${uniqueMarkets.size}`);
+
+  const badCheck = validateCuratedEntry({
+    id: "bad-wrapper",
+    marketAddress: "0xf7a00109e33ade19b48217c3a8803df4bc070299",
+    marketQuestion: "Test",
+    verifiedAtUtc: "2026-12-04T13:35:00.000Z",
+    note: "Valid note body",
+    links: ["https://news.google.com/rss/articles/CBMi123"],
+  });
+  assert.equal(badCheck.valid, false);
+
+  const reportMd = fs.readFileSync(path.join(repoRoot, "FEEDBACK_REPORT_250USDC.md"), "utf8");
+  const payloads = parseFeedbackPayloads(reportMd);
+  assert.equal(payloads.length, 3);
+  assert.deepEqual(
+    payloads.map((p) => p.area),
+    ["api", "docs", "keys"],
+  );
 });
